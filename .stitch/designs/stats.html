@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="zh-Hant"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>墨韻打字 — 數據與弱點分析</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&amp;family=Noto+Sans+TC:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-secondary-fixed": "#1a1c1f",
+            "primary-container": "#e2b714",
+            "deep-carbon": "#1e1f22",
+            "on-primary": "#3c2f00",
+            "surface-container-high": "#2e2a1f",
+            "obsidian-slate": "#2c2e31",
+            "tertiary": "#b7dbff",
+            "ash-gray": "#646669",
+            "on-primary-container": "#5c4900",
+            "tertiary-fixed-dim": "#93ccff",
+            "primary": "#ffd341",
+            "outline": "#9a9079",
+            "on-primary-fixed-variant": "#574500",
+            "outline-variant": "#4d4633",
+            "secondary-fixed": "#e2e2e6",
+            "secondary-container": "#47494c",
+            "surface-container-low": "#1f1b11",
+            "on-tertiary-fixed-variant": "#004b74",
+            "surface-tint": "#eec224",
+            "primary-fixed-dim": "#eec224",
+            "inverse-primary": "#735c00",
+            "primary-fixed": "#ffe087",
+            "surface-container-highest": "#393429",
+            "on-tertiary": "#003351",
+            "on-tertiary-fixed": "#001d32",
+            "surface-container": "#231f15",
+            "on-tertiary-container": "#004f7a",
+            "graphite-keycap": "#282a2d",
+            "on-secondary-fixed-variant": "#45474a",
+            "on-secondary-container": "#b7b8bc",
+            "on-secondary": "#2e3033",
+            "surface-dim": "#16130a",
+            "secondary": "#c6c6ca",
+            "tertiary-fixed": "#cde5ff",
+            "error": "#ffb4ab",
+            "surface-bright": "#3d392e",
+            "on-error-container": "#ffdad6",
+            "tertiary-container": "#79c2ff",
+            "muted-sage": "#7ec89b",
+            "error-container": "#93000a",
+            "secondary-fixed-dim": "#c6c6ca",
+            "on-primary-fixed": "#231a00",
+            "on-error": "#690005",
+            "surface-variant": "#393429",
+            "background": "#16130a",
+            "surface-container-lowest": "#110e06",
+            "on-background": "#eae2d1",
+            "soft-coral": "#ca4754",
+            "inverse-on-surface": "#343025",
+            "warm-off-white": "#d1d0c5",
+            "on-surface-variant": "#d1c5ad",
+            "surface": "#16130a",
+            "inverse-surface": "#eae2d1",
+            "on-surface": "#eae2d1"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.125rem",
+            "lg": "0.25rem",
+            "xl": "0.5rem",
+            "full": "0.75rem"
+          },
+          "spacing": {
+            "space-md": "1rem",
+            "space-xl": "3rem",
+            "space-lg": "1.5rem",
+            "gutter": "1.5rem",
+            "space-sm": "0.5rem",
+            "margin": "2rem",
+            "space-xs": "0.25rem"
+          },
+          "fontFamily": {
+            "body-lg": ["Noto Sans TC"],
+            "body-md": ["JetBrains Mono"],
+            "label-sm": ["JetBrains Mono"],
+            "headline-lg": ["Noto Sans TC"],
+            "headline-md": ["Noto Sans TC"]
+          },
+          "fontSize": {
+            "body-lg": ["20px", { "lineHeight": "1.6", "fontWeight": "400" }],
+            "body-md": ["16px", { "lineHeight": "1.5", "fontWeight": "400" }],
+            "label-sm": ["11px", { "letterSpacing": "0.05em", "fontWeight": "500" }],
+            "headline-lg": ["36px", { "lineHeight": "1.85", "letterSpacing": "0.08em", "fontWeight": "400" }],
+            "headline-md": ["28px", { "lineHeight": "1.5", "fontWeight": "400" }]
+          }
+        },
+      },
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 20;
+      font-size: 20px;
+      line-height: 1;
+    }
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface min-h-screen flex flex-col antialiased selection:bg-primary/20 selection:text-primary">
+<!-- 1. TopNavBar -->
+<header class="w-full sticky top-0 z-30 bg-surface dark:bg-surface">
+<nav aria-label="主導覽列" class="flex justify-between items-center w-full max-w-5xl mx-auto px-6 py-4">
+<div class="flex items-center gap-8">
+<a class="text-headline-md font-headline-md text-on-surface dark:text-on-surface tracking-wider font-bold" href="#">墨韻打字</a>
+<div class="hidden md:flex items-center gap-6">
+<a class="text-body-md font-body-md text-on-surface-variant dark:text-on-surface-variant hover:text-on-surface dark:hover:text-on-surface hover:bg-surface-container dark:hover:bg-surface-container px-2.5 py-1 rounded-lg transition-opacity duration-200 active:scale-95" href="#">自由練習</a>
+<a class="text-body-md font-body-md text-on-surface-variant dark:text-on-surface-variant hover:text-on-surface dark:hover:text-on-surface hover:bg-surface-container dark:hover:bg-surface-container px-2.5 py-1 rounded-lg transition-opacity duration-200 active:scale-95" href="#">漸進闖關</a>
+<a class="text-body-md font-body-md text-on-surface-variant dark:text-on-surface-variant hover:text-on-surface dark:hover:text-on-surface hover:bg-surface-container dark:hover:bg-surface-container px-2.5 py-1 rounded-lg transition-opacity duration-200 active:scale-95" href="#">新手教學</a>
+<a aria-current="page" class="text-body-md font-body-md text-primary dark:text-primary font-bold px-2.5 py-1 rounded-lg transition-opacity duration-200 active:scale-95" href="#">數據與弱點</a>
+</div>
+</div>
+<div class="flex items-center gap-1">
+<button class="p-2 rounded-lg text-on-surface-variant dark:text-on-surface-variant hover:text-on-surface dark:hover:text-on-surface hover:bg-surface-container dark:hover:bg-surface-container transition-opacity duration-200 active:scale-95" data-icon="palette" title="主題配色" type="button">
+<span class="material-symbols-outlined">palette</span>
+</button>
+<button class="p-2 rounded-lg text-on-surface-variant dark:text-on-surface-variant hover:text-on-surface dark:hover:text-on-surface hover:bg-surface-container dark:hover:bg-surface-container transition-opacity duration-200 active:scale-95" data-icon="volume_up" title="音效設定" type="button">
+<span class="material-symbols-outlined">volume_up</span>
+</button>
+<button class="p-2 rounded-lg text-on-surface-variant dark:text-on-surface-variant hover:text-on-surface dark:hover:text-on-surface hover:bg-surface-container dark:hover:bg-surface-container transition-opacity duration-200 active:scale-95" data-icon="settings" title="輸入法與系統設定" type="button">
+<span class="material-symbols-outlined">settings</span>
+</button>
+<button class="p-2 rounded-lg text-on-surface-variant dark:text-on-surface-variant hover:text-on-surface dark:hover:text-on-surface hover:bg-surface-container dark:hover:bg-surface-container transition-opacity duration-200 active:scale-95" data-icon="person" title="個人檔案" type="button">
+<span class="material-symbols-outlined">person</span>
+</button>
+</div>
+</nav>
+</header>
+<!-- Main Content -->
+<main class="flex-1 w-full max-w-5xl mx-auto px-6 py-8 space-y-8">
+<!-- 2. Page Header & Mode Filter -->
+<section class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+<div>
+<h1 class="font-headline-md text-headline-md text-warm-off-white font-bold tracking-wide">數據與弱點分析</h1>
+<p class="font-label-sm text-label-sm text-ash-gray mt-1">個人打字表現追蹤 · 鍵位反應熱力圖 · 錯字本</p>
+</div>
+<div aria-label="輸入法模式篩選" class="inline-flex items-center bg-obsidian-slate p-1 rounded-full border border-outline-variant/40 self-start sm:self-auto" id="mode-filter" role="tablist">
+<button aria-selected="true" class="mode-pill px-4 py-1.5 rounded-full font-label-sm text-label-sm bg-primary-container text-on-primary font-bold transition-all duration-200" data-mode="cj5" role="tab" type="button">倉頡五代</button>
+<button aria-selected="false" class="mode-pill px-4 py-1.5 rounded-full font-label-sm text-label-sm text-on-surface-variant hover:text-warm-off-white transition-all duration-200" data-mode="quick" role="tab" type="button">速成</button>
+<button aria-selected="false" class="mode-pill px-4 py-1.5 rounded-full font-label-sm text-label-sm text-on-surface-variant hover:text-warm-off-white transition-all duration-200" data-mode="en" role="tab" type="button">英文</button>
+</div>
+</section>
+<!-- 3. Summary Metric Cards -->
+<section aria-label="核心數據摘要" class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+<div class="bg-deep-carbon border border-outline-variant/40 rounded-xl p-5 flex flex-col justify-between">
+<span class="font-label-sm text-label-sm text-ash-gray">最佳速度</span>
+<div class="mt-3 flex items-baseline gap-1.5">
+<span class="font-body-md text-headline-md text-primary font-bold tabular-nums" id="stat-speed">48</span>
+<span class="font-label-sm text-label-sm text-ash-gray">CPM</span>
+</div>
+</div>
+<div class="bg-deep-carbon border border-outline-variant/40 rounded-xl p-5 flex flex-col justify-between">
+<span class="font-label-sm text-label-sm text-ash-gray">平均準確率</span>
+<div class="mt-3 flex items-baseline gap-1.5">
+<span class="font-body-md text-headline-md text-warm-off-white font-bold tabular-nums" id="stat-accuracy">96.4%</span>
+</div>
+</div>
+<div class="bg-deep-carbon border border-outline-variant/40 rounded-xl p-5 flex flex-col justify-between">
+<span class="font-label-sm text-label-sm text-ash-gray">累計練習時間</span>
+<div class="mt-3 flex items-baseline gap-1.5">
+<span class="font-body-md text-headline-md text-warm-off-white font-bold tabular-nums" id="stat-time">2h 18m</span>
+</div>
+</div>
+<div class="bg-deep-carbon border border-outline-variant/40 rounded-xl p-5 flex flex-col justify-between">
+<span class="font-label-sm text-label-sm text-ash-gray">練習次數</span>
+<div class="mt-3 flex items-baseline gap-1.5">
+<span class="font-body-md text-headline-md text-warm-off-white font-bold tabular-nums" id="stat-sessions">24</span>
+<span class="font-label-sm text-label-sm text-ash-gray">次</span>
+</div>
+</div>
+</section>
+<!-- 4. Progress Trend Line Chart -->
+<section aria-label="近期進度趨勢" class="bg-deep-carbon border border-outline-variant/40 rounded-xl p-6">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6">
+<div>
+<h2 class="font-body-lg text-body-lg text-warm-off-white font-medium">近期進度趨勢</h2>
+<p class="font-label-sm text-label-sm text-ash-gray mt-0.5">最近 8 次練習之速度 (CPM) 與準確率 (%) 變化</p>
+</div>
+<div class="flex items-center gap-5">
+<div class="flex items-center gap-2">
+<span class="w-2.5 h-2.5 rounded-full bg-primary inline-block"></span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">速度 (CPM)</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="w-2.5 h-2.5 rounded-full bg-muted-sage inline-block"></span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">準確率 (%)</span>
+</div>
+</div>
+</div>
+<div class="relative w-full h-56 select-none">
+<svg aria-label="速度與準確率折線圖" class="w-full h-full overflow-visible" role="img" viewbox="0 0 800 200">
+<!-- Minimalist horizontal gridlines -->
+<line class="stroke-outline-variant/30" stroke-dasharray="3 3" stroke-width="1" x1="40" x2="780" y1="20" y2="20"></line>
+<line class="stroke-outline-variant/30" stroke-dasharray="3 3" stroke-width="1" x1="40" x2="780" y1="65" y2="65"></line>
+<line class="stroke-outline-variant/30" stroke-dasharray="3 3" stroke-width="1" x1="40" x2="780" y1="110" y2="110"></line>
+<line class="stroke-outline-variant/40" stroke-width="1" x1="40" x2="780" y1="155" y2="155"></line>
+<!-- Y-axis labels -->
+<text class="fill-ash-gray font-label-sm text-label-sm" text-anchor="end" x="30" y="24">60</text>
+<text class="fill-ash-gray font-label-sm text-label-sm" text-anchor="end" x="30" y="69">45</text>
+<text class="fill-ash-gray font-label-sm text-label-sm" text-anchor="end" x="30" y="114">30</text>
+<text class="fill-ash-gray font-label-sm text-label-sm" text-anchor="end" x="30" y="159">15</text>
+<!-- Accuracy Line (Muted Sage Mint) -->
+<path class="stroke-muted-sage" d="M 70 46 C 120 44, 150 40, 170 42 C 220 44, 240 36, 270 35 C 320 34, 340 30, 370 32 C 420 34, 440 28, 470 27 C 520 26, 540 25, 570 26 C 620 27, 640 22, 670 23 C 710 24, 730 21, 760 21" fill="none" stroke-linecap="round" stroke-width="2"></path>
+<!-- Speed Line (Warm Amber Gold) -->
+<path class="stroke-primary" d="M 70 124 C 120 118, 150 108, 170 110 C 220 112, 240 94, 270 92 C 320 90, 340 82, 370 80 C 420 78, 440 72, 470 69 C 520 66, 540 60, 570 63 C 620 65, 640 52, 670 50 C 710 48, 730 44, 760 42" fill="none" stroke-linecap="round" stroke-width="2.5"></path>
+<!-- Data Markers (Interactive) -->
+<g id="chart-markers">
+<!-- Session 1 -->
+<circle class="fill-deep-carbon stroke-primary cursor-pointer hover:r-6 transition-all" cx="70" cy="124" data-acc="92.1%" data-session="#17" data-speed="31 CPM" r="4" stroke-width="2"></circle>
+<circle class="fill-deep-carbon stroke-muted-sage cursor-pointer" cx="70" cy="46" data-acc="92.1%" data-session="#17" data-speed="31 CPM" r="3.5" stroke-width="2"></circle>
+<text class="fill-ash-gray font-label-sm text-label-sm" text-anchor="middle" x="70" y="178">#17</text>
+<!-- Session 2 -->
+<circle class="fill-deep-carbon stroke-primary cursor-pointer" cx="170" cy="110" data-acc="93.4%" data-session="#18" data-speed="35 CPM" r="4" stroke-width="2"></circle>
+<circle class="fill-deep-carbon stroke-muted-sage cursor-pointer" cx="170" cy="42" data-acc="93.4%" data-session="#18" data-speed="35 CPM" r="3.5" stroke-width="2"></circle>
+<text class="fill-ash-gray font-label-sm text-label-sm" text-anchor="middle" x="170" y="178">#18</text>
+<!-- Session 3 -->
+<circle class="fill-deep-carbon stroke-primary cursor-pointer" cx="270" cy="92" data-acc="94.8%" data-session="#19" data-speed="39 CPM" r="4" stroke-width="2"></circle>
+<circle class="fill-deep-carbon stroke-muted-sage cursor-pointer" cx="270" cy="35" data-acc="94.8%" data-session="#19" data-speed="39 CPM" r="3.5" stroke-width="2"></circle>
+<text class="fill-ash-gray font-label-sm text-label-sm" text-anchor="middle" x="270" y="178">#19</text>
+<!-- Session 4 -->
+<circle class="fill-deep-carbon stroke-primary cursor-pointer" cx="370" cy="80" data-acc="95.2%" data-session="#20" data-speed="41 CPM" r="4" stroke-width="2"></circle>
+<circle class="fill-deep-carbon stroke-muted-sage cursor-pointer" cx="370" cy="32" data-acc="95.2%" data-session="#20" data-speed="41 CPM" r="3.5" stroke-width="2"></circle>
+<text class="fill-ash-gray font-label-sm text-label-sm" text-anchor="middle" x="370" y="178">#20</text>
+<!-- Session 5 -->
+<circle class="fill-deep-carbon stroke-primary cursor-pointer" cx="470" cy="69" data-acc="95.9%" data-session="#21" data-speed="43 CPM" r="4" stroke-width="2"></circle>
+<circle class="fill-deep-carbon stroke-muted-sage cursor-pointer" cx="470" cy="27" data-acc="95.9%" data-session="#21" data-speed="43 CPM" r="3.5" stroke-width="2"></circle>
+<text class="fill-ash-gray font-label-sm text-label-sm" text-anchor="middle" x="470" y="178">#21</text>
+<!-- Session 6 -->
+<circle class="fill-deep-carbon stroke-primary cursor-pointer" cx="570" cy="63" data-acc="96.0%" data-session="#22" data-speed="44 CPM" r="4" stroke-width="2"></circle>
+<circle class="fill-deep-carbon stroke-muted-sage cursor-pointer" cx="570" cy="26" data-acc="96.0%" data-session="#22" data-speed="44 CPM" r="3.5" stroke-width="2"></circle>
+<text class="fill-ash-gray font-label-sm text-label-sm" text-anchor="middle" x="570" y="178">#22</text>
+<!-- Session 7 -->
+<circle class="fill-deep-carbon stroke-primary cursor-pointer" cx="670" cy="50" data-acc="96.2%" data-session="#23" data-speed="46 CPM" r="4" stroke-width="2"></circle>
+<circle class="fill-deep-carbon stroke-muted-sage cursor-pointer" cx="670" cy="23" data-acc="96.2%" data-session="#23" data-speed="46 CPM" r="3.5" stroke-width="2"></circle>
+<text class="fill-ash-gray font-label-sm text-label-sm" text-anchor="middle" x="670" y="178">#23</text>
+<!-- Session 8 -->
+<circle class="fill-primary stroke-deep-carbon cursor-pointer" cx="760" cy="42" data-acc="96.4%" data-session="#24" data-speed="48 CPM" r="4.5" stroke-width="2"></circle>
+<circle class="fill-muted-sage stroke-deep-carbon cursor-pointer" cx="760" cy="21" data-acc="96.4%" data-session="#24" data-speed="48 CPM" r="3.5" stroke-width="2"></circle>
+<text class="fill-warm-off-white font-label-sm text-label-sm" text-anchor="middle" x="760" y="178">#24</text>
+</g>
+</svg>
+<!-- Hover Tooltip -->
+<div class="hidden pointer-events-none absolute top-2 right-4 bg-obsidian-slate border border-outline-variant/60 rounded-lg px-3 py-1.5 font-label-sm text-label-sm text-warm-off-white tabular-nums" id="chart-tooltip">
+</div>
+</div>
+</section>
+<!-- 5. Keyboard Weakness Heatmap Section -->
+<section aria-label="鍵位弱點熱力圖" class="bg-deep-carbon border border-outline-variant/40 rounded-xl p-6">
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
+<div>
+<h2 class="font-body-lg text-body-lg text-warm-off-white font-medium">鍵位弱點熱力圖</h2>
+<p class="font-label-sm text-label-sm text-primary mt-1 tabular-nums" id="key-readout">H 竹 • 錯誤率 18% • 平均 420ms</p>
+</div>
+<!-- Compact Heat Legend -->
+<div class="flex items-center gap-4">
+<div class="flex items-center gap-1.5">
+<span class="w-2.5 h-2.5 rounded-sm bg-muted-sage/30 border border-muted-sage/60 inline-block"></span>
+<span class="font-label-sm text-label-sm text-ash-gray">熟練</span>
+</div>
+<div class="flex items-center gap-1.5">
+<span class="w-2.5 h-2.5 rounded-sm bg-primary/25 border border-primary/60 inline-block"></span>
+<span class="font-label-sm text-label-sm text-ash-gray">待加強</span>
+</div>
+<div class="flex items-center gap-1.5">
+<span class="w-2.5 h-2.5 rounded-sm bg-soft-coral/30 border border-soft-coral inline-block"></span>
+<span class="font-label-sm text-label-sm text-ash-gray">高錯誤率</span>
+</div>
+</div>
+</div>
+<!-- QWERTY Cangjie Virtual Keyboard -->
+<div class="flex flex-col items-center gap-2 select-none overflow-x-auto pb-1">
+<!-- Row 1: Q W E R T Y U I O P -->
+<div class="flex items-center gap-1.5 sm:gap-2" id="kb-row-1"></div>
+<!-- Row 2: A S D F G H J K L -->
+<div class="flex items-center gap-1.5 sm:gap-2 pl-4 sm:pl-6" id="kb-row-2"></div>
+<!-- Row 3: Z X C V B N M -->
+<div class="flex items-center gap-1.5 sm:gap-2 pl-8 sm:pl-12" id="kb-row-3"></div>
+</div>
+</section>
+<!-- 6. Mistake Notebook & Targeted Drill Panel -->
+<section aria-label="錯字本與弱點專攻" class="bg-deep-carbon border border-outline-variant/40 rounded-xl p-6">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-5">
+<div>
+<h2 class="font-body-lg text-body-lg text-warm-off-white font-medium">錯字本與弱點字根</h2>
+<p class="font-label-sm text-label-sm text-ash-gray mt-0.5">高錯誤率或反應較慢之漢字與倉頡五代拆碼</p>
+</div>
+<button class="inline-flex items-center justify-center gap-2 bg-primary-container hover:bg-primary text-on-primary font-body-md text-body-md font-bold px-5 py-2.5 rounded-lg transition-all duration-150 active:scale-95" id="launch-drill-btn" type="button">
+<span class="material-symbols-outlined">bolt</span>
+<span>專攻弱點字根／錯字</span>
+</button>
+</div>
+<div class="divide-y divide-outline-variant/30">
+<!-- Mistake Item 1 -->
+<div class="py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+<div class="flex items-center gap-4">
+<span class="font-headline-md text-headline-md text-warm-off-white w-10 text-center">解</span>
+<div class="flex items-center gap-2.5">
+<span class="font-body-md text-body-md text-on-surface-variant">弓月尸竹手</span>
+<span class="font-label-sm text-label-sm text-ash-gray bg-obsidian-slate px-2 py-0.5 rounded border border-outline-variant/40">(NBSHQ)</span>
+</div>
+</div>
+<span class="self-start sm:self-auto font-label-sm text-label-sm text-soft-coral bg-soft-coral/15 border border-soft-coral/40 px-2.5 py-1 rounded-full tabular-nums">錯誤 12 次</span>
+</div>
+<!-- Mistake Item 2 -->
+<div class="py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+<div class="flex items-center gap-4">
+<span class="font-headline-md text-headline-md text-warm-off-white w-10 text-center">繁</span>
+<div class="flex items-center gap-2.5">
+<span class="font-body-md text-body-md text-on-surface-variant">人大女戈火</span>
+<span class="font-label-sm text-label-sm text-ash-gray bg-obsidian-slate px-2 py-0.5 rounded border border-outline-variant/40">(OKVIF)</span>
+</div>
+</div>
+<span class="self-start sm:self-auto font-label-sm text-label-sm text-soft-coral bg-soft-coral/15 border border-soft-coral/40 px-2.5 py-1 rounded-full tabular-nums">錯誤 9 次</span>
+</div>
+<!-- Mistake Item 3 -->
+<div class="py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+<div class="flex items-center gap-4">
+<span class="font-headline-md text-headline-md text-warm-off-white w-10 text-center">練</span>
+<div class="flex items-center gap-2.5">
+<span class="font-body-md text-body-md text-on-surface-variant">女火木田火</span>
+<span class="font-label-sm text-label-sm text-ash-gray bg-obsidian-slate px-2 py-0.5 rounded border border-outline-variant/40">(VFDWF)</span>
+</div>
+</div>
+<span class="self-start sm:self-auto font-label-sm text-label-sm text-primary bg-primary/15 border border-primary/40 px-2.5 py-1 rounded-full tabular-nums">錯誤 7 次</span>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="w-full mt-auto bg-surface dark:bg-surface">
+<div class="flex flex-col sm:flex-row justify-between items-center w-full max-w-5xl mx-auto px-6 py-4 gap-2">
+<span class="font-label-sm text-label-sm text-on-surface-variant dark:text-on-surface-variant">Tab + Enter 快速重新開始 · Esc 暫停練習</span>
+<div class="flex items-center gap-5">
+<a class="font-label-sm text-label-sm text-on-surface-variant dark:text-on-surface-variant hover:text-on-surface dark:hover:text-on-surface transition-colors duration-200" href="#">快捷鍵說明</a>
+<a class="font-label-sm text-label-sm text-on-surface-variant dark:text-on-surface-variant hover:text-on-surface dark:hover:text-on-surface transition-colors duration-200" href="#">關於墨韻</a>
+</div>
+</div>
+</footer>
+<!-- Toast Feedback -->
+<div class="hidden fixed bottom-6 right-6 z-50 bg-obsidian-slate border border-primary/60 text-warm-off-white px-4 py-3 rounded-xl font-label-sm text-label-sm shadow-lg" id="drill-toast">
+    已載入錯字本弱點專攻練習（解、繁、練 等 12 字）
+  </div>
+<script>
+    // Mode filter interaction
+    const modeData = {
+      cj5: { speed: '48', acc: '96.4%', time: '2h 18m', sessions: '24' },
+      quick: { speed: '54', acc: '97.1%', time: '1h 05m', sessions: '14' },
+      en: { speed: '72', acc: '98.2%', time: '42m', sessions: '9' }
+    };
+
+    document.querySelectorAll('.mode-pill').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.mode-pill').forEach(b => {
+          b.classList.remove('bg-primary-container', 'text-on-primary', 'font-bold');
+          b.classList.add('text-on-surface-variant');
+          b.setAttribute('aria-selected', 'false');
+        });
+        btn.classList.add('bg-primary-container', 'text-on-primary', 'font-bold');
+        btn.classList.remove('text-on-surface-variant');
+        btn.setAttribute('aria-selected', 'true');
+
+        const d = modeData[btn.dataset.mode];
+        document.getElementById('stat-speed').textContent = d.speed;
+        document.getElementById('stat-accuracy').textContent = d.acc;
+        document.getElementById('stat-time').textContent = d.time;
+        document.getElementById('stat-sessions').textContent = d.sessions;
+      });
+    });
+
+    // Chart marker hover tooltip
+    const tooltip = document.getElementById('chart-tooltip');
+    document.querySelectorAll('#chart-markers circle').forEach(circle => {
+      circle.addEventListener('mouseenter', () => {
+        tooltip.textContent = `${circle.dataset.session} · ${circle.dataset.speed} · ${circle.dataset.acc}`;
+        tooltip.classList.remove('hidden');
+      });
+      circle.addEventListener('mouseleave', () => {
+        tooltip.classList.add('hidden');
+      });
+    });
+
+    // Virtual Keyboard Heatmap Data (QWERTY Cangjie 5th Gen)
+    const keys = {
+      row1: [
+        { k: 'Q', r: '手', err: 6, ms: 260 },
+        { k: 'W', r: '田', err: 4, ms: 230 },
+        { k: 'E', r: '水', err: 3, ms: 215 },
+        { k: 'R', r: '口', err: 2, ms: 195 },
+        { k: 'T', r: '廿', err: 11, ms: 340 },
+        { k: 'Y', r: '卜', err: 8, ms: 310 },
+        { k: 'U', r: '山', err: 5, ms: 245 },
+        { k: 'I', r: '戈', err: 12, ms: 360 },
+        { k: 'O', r: '人', err: 3, ms: 210 },
+        { k: 'P', r: '心', err: 7, ms: 290 }
+      ],
+      row2: [
+        { k: 'A', r: '日', err: 2, ms: 190 },
+        { k: 'S', r: '尸', err: 14, ms: 385 },
+        { k: 'D', r: '木', err: 4, ms: 220 },
+        { k: 'F', r: '火', err: 5, ms: 240 },
+        { k: 'G', r: '土', err: 6, ms: 265 },
+        { k: 'H', r: '竹', err: 18, ms: 420 },
+        { k: 'J', r: '十', err: 3, ms: 205 },
+        { k: 'K', r: '大', err: 4, ms: 225 },
+        { k: 'L', r: '中', err: 2, ms: 198 }
+      ],
+      row3: [
+        { k: 'Z', r: '重', err: 9, ms: 330 },
+        { k: 'X', r: '難', err: 15, ms: 405 },
+        { k: 'C', r: '金', err: 4, ms: 235 },
+        { k: 'V', r: '女', err: 10, ms: 345 },
+        { k: 'B', r: '月', err: 11, ms: 350 },
+        { k: 'N', r: '弓', err: 16, ms: 410 },
+        { k: 'M', r: '一', err: 2, ms: 185 }
+      ]
+    };
+
+    function getHeatClasses(err) {
+      if (err >= 14) {
+        return 'bg-soft-coral/25 border-soft-coral text-soft-coral hover:bg-soft-coral/35';
+      } else if (err >= 8) {
+        return 'bg-primary/20 border-primary/70 text-primary hover:bg-primary/30';
+      } else {
+        return 'bg-graphite-keycap border-muted-sage/40 text-warm-off-white hover:border-muted-sage';
+      }
+    }
+
+    const readout = document.getElementById('key-readout');
+
+    function renderRow(rowId, list) {
+      const container = document.getElementById(rowId);
+      list.forEach(item => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `relative w-12 h-12 sm:w-14 sm:h-14 rounded-lg border flex flex-col items-center justify-center transition-all duration-150 active:scale-95 ${getHeatClasses(item.err)}`;
+        btn.innerHTML = `
+          <span class="absolute top-1 left-1.5 font-label-sm text-label-sm opacity-70">${item.k}</span>
+          <span class="font-body-lg text-body-lg leading-none mt-2">${item.r}</span>
+        `;
+        const updateReadout = () => {
+          readout.textContent = `${item.k} ${item.r} • 錯誤率 ${item.err}% • 平均 ${item.ms}ms`;
+        };
+        btn.addEventListener('mouseenter', updateReadout);
+        btn.addEventListener('click', updateReadout);
+        container.appendChild(btn);
+      });
+    }
+
+    renderRow('kb-row-1', keys.row1);
+    renderRow('kb-row-2', keys.row2);
+    renderRow('kb-row-3', keys.row3);
+
+    // Drill button toast
+    const drillBtn = document.getElementById('launch-drill-btn');
+    const toast = document.getElementById('drill-toast');
+    drillBtn.addEventListener('click', () => {
+      toast.classList.remove('hidden');
+      setTimeout(() => toast.classList.add('hidden'), 3000);
+    });
+  </script>
+</body></html>

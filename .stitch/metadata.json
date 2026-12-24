@@ -1,0 +1,60 @@
+{
+  "projectId": "4510913343409091917",
+  "title": "墨韻打字・倉頡五代極簡練習室 (CJ5 Minimalist Typing)",
+  "deviceType": "DESKTOP",
+  "lastSyncTime": "2026-12-20T17:10:00+08:00",
+  "screens": [
+    {
+      "screenId": "c908ac77ae964168b25fbf447a13e46f",
+      "slug": "practice",
+      "label": "墨韻打字・倉頡五代極簡練習室",
+      "sourceScreen": "projects/4510913343409091917/screens/c908ac77ae964168b25fbf447a13e46f",
+      "deviceType": "DESKTOP",
+      "width": 2560,
+      "height": 2048,
+      "localHtml": ".stitch/designs/practice.html",
+      "localPng": ".stitch/designs/practice.png"
+    },
+    {
+      "screenId": "926d485753fe435190245b52c4be9f1d",
+      "slug": "stats",
+      "label": "墨韻打字・數據與弱點分析",
+      "sourceScreen": "projects/4510913343409091917/screens/926d485753fe435190245b52c4be9f1d",
+      "deviceType": "DESKTOP",
+      "width": 2560,
+      "height": 2974,
+      "localHtml": ".stitch/designs/stats.html",
+      "localPng": ".stitch/designs/stats.png"
+    },
+    {
+      "screenId": "5a0a7221918c4ca5be6822f9b68eb5d2",
+      "slug": "tutorial",
+      "label": "墨韻打字・新手教學",
+      "sourceScreen": "projects/4510913343409091917/screens/5a0a7221918c4ca5be6822f9b68eb5d2",
+      "deviceType": "DESKTOP",
+      "width": 2560,
+      "height": 3310,
+      "localHtml": ".stitch/designs/tutorial.html",
+      "localPng": ".stitch/designs/tutorial.png"
+    }
+  ],
+  "designSystem": {
+    "assetId": "d8e6238346cf43279eb6ed0504b6cf13",
+    "name": "assets/d8e6238346cf43279eb6ed0504b6cf13",
+    "displayName": "CJ5 Minimalist Typing",
+    "colorMode": "DARK",
+    "primaryColor": "#e2b714",
+    "backgroundColor": "#323437",
+    "surfaceColor": "#1e1f22",
+    "recessedColor": "#2c2e31",
+    "keycapColor": "#282a2d",
+    "textColor": "#d1d0c5",
+    "mutedColor": "#646669",
+    "errorColor": "#ca4754",
+    "sageColor": "#7ec89b",
+    "headlineFont": "NOTO_SANS",
+    "bodyFont": "NOTO_SANS",
+    "labelFont": "JETBRAINS_MONO",
+    "roundness": "ROUND_EIGHT"
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "projectId": "4510913343409091917",
+  "designSystem": "assets/d8e6238346cf43279eb6ed0504b6cf13",
+  "theme": {
+    "colors": {
+      "primary": "#e2b714",
+      "primaryBright": "#ffd341",
+      "background": {
+        "dark": "#323437",
+        "darkRecessed": "#2c2e31",
+        "darkElevated": "#1e1f22",
+        "darkKeycap": "#282a2d",
+        "light": "#f5f4f0",
+        "lightRecessed": "#eae8e1",
+        "lightElevated": "#ffffff"
+      },
+      "text": {
+        "darkPrimary": "#d1d0c5",
+        "darkMuted": "#646669",
+        "lightPrimary": "#2c2e31",
+        "lightMuted": "#9b9a94"
+      },
+      "semantic": {
+        "error": "#ca4754",
+        "errorLight": "#c43b48",
+        "sage": "#7ec89b"
+      }
+    },
+    "typography": {
+      "sans": ["Noto Sans TC", "sans-serif"],
+      "mono": ["JetBrains Mono", "monospace"]
+    },
+    "spacing": {
+      "header-h": "64px",
+      "container-max": "1024px"
+    },
+    "radius": {
+      "keycap": "6px",
+      "pill": "8px",
+      "card": "12px"
+    }
+  }
+}
