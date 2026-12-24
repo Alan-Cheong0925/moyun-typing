@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useState } from 'react';
-import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
+import { HashRouter, Navigate, Route, Routes } from 'react-router-dom';
 import { FooterBar } from './components/layout/FooterBar';
 import { TopNavBar } from './components/layout/TopNavBar';
 import { ImeSettingsModal } from './components/modals/ImeSettingsModal';
@@ -43,7 +43,7 @@ export const App: React.FC<AppProps> = ({ className = '' }) => {
   const isModalOpen = isHelpOpen || isSettingsOpen;
 
   return (
-    <BrowserRouter>
+    <HashRouter>
       <div
         className={`min-h-screen flex flex-col bg-canvas dark:bg-canvas text-ink dark:text-ink transition-colors duration-200 ${className}`}
       >
@@ -133,7 +133,7 @@ export const App: React.FC<AppProps> = ({ className = '' }) => {
           onClose={() => setIsSettingsOpen(false)}
         />
       </div>
-    </BrowserRouter>
+    </HashRouter>
   );
 };
 
